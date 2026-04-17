@@ -6,20 +6,110 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		19F68A2D2B138838E747E63B /* TriageResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3499A7B866269BACF8AA9C /* TriageResult.swift */; };
+		1DAE2611B1903C56F2745F59 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A58FEBDCA1A174FDEB587294 /* Foundation.framework */; };
+		227EF7360677905DAD99E1BD /* Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04545DA2A06BD9E036CD119C /* Contact.swift */; };
+		46D764ABFF76D237B10FB0E2 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D45F7F8D1494E7871BBAB6D /* UserProfile.swift */; };
+		E35BBEA55F3D119D27F1D651 /* UserProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCD797607B681D909489A14 /* UserProfileTests.swift */; };
+		F5CCD9A42F92AFF20009C35D /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F5CCD99A2F92AFF20009C35D /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BF8AF2850410226DDBBFAA62 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5CCD97E2F92ADDF0009C35D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F5CCD9852F92ADDF0009C35D;
+			remoteInfo = ReplAI;
+		};
+		F5CCD9A22F92AFF20009C35D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5CCD97E2F92ADDF0009C35D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F5CCD9992F92AFF20009C35D;
+			remoteInfo = ShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F5CCD9A92F92AFF20009C35D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F5CCD9A42F92AFF20009C35D /* ShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		04545DA2A06BD9E036CD119C /* Contact.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Contact.swift; sourceTree = "<group>"; };
+		2EE44CE58CB0B6B72597199C /* ReplAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReplAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F3499A7B866269BACF8AA9C /* TriageResult.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TriageResult.swift; sourceTree = "<group>"; };
+		3D45F7F8D1494E7871BBAB6D /* UserProfile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		3FCD797607B681D909489A14 /* UserProfileTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UserProfileTests.swift; sourceTree = "<group>"; };
+		A58FEBDCA1A174FDEB587294 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		F5CCD9862F92ADDF0009C35D /* ReplAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReplAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5CCD99A2F92AFF20009C35D /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F5CCD9A52F92AFF20009C35D /* Exceptions for "ShareExtension" folder in "ShareExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F5CCD9992F92AFF20009C35D /* ShareExtension */;
+		};
+		F5CCD9AD2F92B0480009C35D /* Exceptions for "ReplAI" folder in "ReplAI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F5CCD9852F92ADDF0009C35D /* ReplAI */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F5CCD9882F92ADDF0009C35D /* ReplAI */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F5CCD9AD2F92B0480009C35D /* Exceptions for "ReplAI" folder in "ReplAI" target */,
+			);
 			path = ReplAI;
+			sourceTree = "<group>";
+		};
+		F5CCD99B2F92AFF20009C35D /* ShareExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F5CCD9A52F92AFF20009C35D /* Exceptions for "ShareExtension" folder in "ShareExtension" target */,
+			);
+			path = ShareExtension;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		E53BDEFEB5198728796549A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DAE2611B1903C56F2745F59 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F5CCD9832F92ADDF0009C35D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5CCD9972F92AFF20009C35D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -29,11 +119,43 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		90087518A649D58CE19B404C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FA6721D446B08209CEF4BC52 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D495B7F87BFE847A93AC741B /* SharedModels */ = {
+			isa = PBXGroup;
+			children = (
+				2F3499A7B866269BACF8AA9C /* TriageResult.swift */,
+				3D45F7F8D1494E7871BBAB6D /* UserProfile.swift */,
+				04545DA2A06BD9E036CD119C /* Contact.swift */,
+			);
+			name = SharedModels;
+			path = ReplAI/Models;
+			sourceTree = "<group>";
+		};
+		E94BFA38FE2F4AB352B8577A /* ReplAITests */ = {
+			isa = PBXGroup;
+			children = (
+				3FCD797607B681D909489A14 /* UserProfileTests.swift */,
+			);
+			name = ReplAITests;
+			path = ReplAITests;
+			sourceTree = "<group>";
+		};
 		F5CCD97D2F92ADDF0009C35D = {
 			isa = PBXGroup;
 			children = (
 				F5CCD9882F92ADDF0009C35D /* ReplAI */,
+				F5CCD99B2F92AFF20009C35D /* ShareExtension */,
 				F5CCD9872F92ADDF0009C35D /* Products */,
+				90087518A649D58CE19B404C /* Frameworks */,
+				E94BFA38FE2F4AB352B8577A /* ReplAITests */,
+				D495B7F87BFE847A93AC741B /* SharedModels */,
 			);
 			sourceTree = "<group>";
 		};
@@ -41,13 +163,41 @@
 			isa = PBXGroup;
 			children = (
 				F5CCD9862F92ADDF0009C35D /* ReplAI.app */,
+				F5CCD99A2F92AFF20009C35D /* ShareExtension.appex */,
+				2EE44CE58CB0B6B72597199C /* ReplAITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FA6721D446B08209CEF4BC52 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				A58FEBDCA1A174FDEB587294 /* Foundation.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		E55FE89E7410754361135D7E /* ReplAITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94B4E3C7F470D8A16B476242 /* Build configuration list for PBXNativeTarget "ReplAITests" */;
+			buildPhases = (
+				C19606ED297150FAAA9756A4 /* Sources */,
+				E53BDEFEB5198728796549A3 /* Frameworks */,
+				1985866F81A78683E36D1C31 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D2108EFA71F5DA8143F21AF2 /* PBXTargetDependency */,
+			);
+			name = ReplAITests;
+			productName = ReplAITests;
+			productReference = 2EE44CE58CB0B6B72597199C /* ReplAITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		F5CCD9852F92ADDF0009C35D /* ReplAI */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F5CCD9932F92ADE10009C35D /* Build configuration list for PBXNativeTarget "ReplAI" */;
@@ -55,20 +205,40 @@
 				F5CCD9822F92ADDF0009C35D /* Sources */,
 				F5CCD9832F92ADDF0009C35D /* Frameworks */,
 				F5CCD9842F92ADDF0009C35D /* Resources */,
+				F5CCD9A92F92AFF20009C35D /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F5CCD9A32F92AFF20009C35D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F5CCD9882F92ADDF0009C35D /* ReplAI */,
+			);
+			name = ReplAI;
+			productName = ReplAI;
+			productReference = F5CCD9862F92ADDF0009C35D /* ReplAI.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F5CCD9992F92AFF20009C35D /* ShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F5CCD9A62F92AFF20009C35D /* Build configuration list for PBXNativeTarget "ShareExtension" */;
+			buildPhases = (
+				F5CCD9962F92AFF20009C35D /* Sources */,
+				F5CCD9972F92AFF20009C35D /* Frameworks */,
+				F5CCD9982F92AFF20009C35D /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				F5CCD9882F92ADDF0009C35D /* ReplAI */,
+				F5CCD99B2F92AFF20009C35D /* ShareExtension */,
 			);
-			name = ReplAI;
-			packageProductDependencies = (
-			);
-			productName = ReplAI;
-			productReference = F5CCD9862F92ADDF0009C35D /* ReplAI.app */;
-			productType = "com.apple.product-type.application";
+			name = ShareExtension;
+			productName = ShareExtension;
+			productReference = F5CCD99A2F92AFF20009C35D /* ShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -81,6 +251,9 @@
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
 					F5CCD9852F92ADDF0009C35D = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					F5CCD9992F92AFF20009C35D = {
 						CreatedOnToolsVersion = 26.3;
 					};
 				};
@@ -100,12 +273,28 @@
 			projectRoot = "";
 			targets = (
 				F5CCD9852F92ADDF0009C35D /* ReplAI */,
+				F5CCD9992F92AFF20009C35D /* ShareExtension */,
+				E55FE89E7410754361135D7E /* ReplAITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1985866F81A78683E36D1C31 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F5CCD9842F92ADDF0009C35D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5CCD9982F92AFF20009C35D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -115,6 +304,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		C19606ED297150FAAA9756A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E35BBEA55F3D119D27F1D651 /* UserProfileTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F5CCD9822F92ADDF0009C35D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -122,9 +319,64 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F5CCD9962F92AFF20009C35D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19F68A2D2B138838E747E63B /* TriageResult.swift in Sources */,
+				46D764ABFF76D237B10FB0E2 /* UserProfile.swift in Sources */,
+				227EF7360677905DAD99E1BD /* Contact.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		D2108EFA71F5DA8143F21AF2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F5CCD9852F92ADDF0009C35D /* ReplAI */;
+			targetProxy = BF8AF2850410226DDBBFAA62 /* PBXContainerItemProxy */;
+		};
+		F5CCD9A32F92AFF20009C35D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F5CCD9992F92AFF20009C35D /* ShareExtension */;
+			targetProxy = F5CCD9A22F92AFF20009C35D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		8A15CC362C7DB257879B9B60 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				DEVELOPMENT_TEAM = FAJJFUV924;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PersonalAI.ReplAI.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReplAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ReplAI";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B79EC257970A22CB27C0697B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				DEVELOPMENT_TEAM = FAJJFUV924;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PersonalAI.ReplAI.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReplAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ReplAI";
+			};
+			name = Debug;
+		};
 		F5CCD9912F92ADE10009C35D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -251,11 +503,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ReplAI/ReplAI.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = FAJJFUV924;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReplAI/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -266,7 +520,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = PersonalAI.ReplAI;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PersonalAI.ReplAI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -283,11 +537,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ReplAI/ReplAI.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = FAJJFUV924;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReplAI/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -298,7 +554,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = PersonalAI.ReplAI;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PersonalAI.ReplAI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -310,9 +566,76 @@
 			};
 			name = Release;
 		};
+		F5CCD9A72F92AFF20009C35D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FAJJFUV924;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ShareExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PersonalAI.ReplAI.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F5CCD9A82F92AFF20009C35D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FAJJFUV924;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ShareExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PersonalAI.ReplAI.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		94B4E3C7F470D8A16B476242 /* Build configuration list for PBXNativeTarget "ReplAITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A15CC362C7DB257879B9B60 /* Release */,
+				B79EC257970A22CB27C0697B /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		F5CCD9812F92ADDF0009C35D /* Build configuration list for PBXProject "ReplAI" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -327,6 +650,15 @@
 			buildConfigurations = (
 				F5CCD9942F92ADE10009C35D /* Debug */,
 				F5CCD9952F92ADE10009C35D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F5CCD9A62F92AFF20009C35D /* Build configuration list for PBXNativeTarget "ShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5CCD9A72F92AFF20009C35D /* Debug */,
+				F5CCD9A82F92AFF20009C35D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
