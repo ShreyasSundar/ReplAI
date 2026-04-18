@@ -1,32 +1,16 @@
-//
-//  ReplAIApp.swift
-//  ReplAI
-//
-//  Created by Shreyas Sundararaman on 4/17/26.
-//
-
 import SwiftUI
 import SwiftData
 
 @main
 struct ReplAIApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .onOpenURL { url in
+                    // replai:// URL scheme entry point — reserved for future direct-launch flows
+                    guard url.scheme == "replai" else { return }
+                }
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(for: [UserProfile.self, Contact.self])
     }
 }

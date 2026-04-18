@@ -1,0 +1,116 @@
+import SwiftUI
+import SwiftData
+
+struct ContactsView: View {
+    @Environment(\.modelContext) private var context
+    @Query private var contacts: [Contact]
+    @State private var showAddContact = false
+
+    var body: some View {
+        List {
+            ForEach(contacts) { contact in
+                NavigationLink(destination: EditContactView(contact: contact)) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(contact.name).font(.body)
+                        Text(contact.relationship)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .onDelete { indexSet in
+                let toDelete = indexSet.map { contacts[$0] }
+                toDelete.forEach { context.delete($0) }
+                try? context.save()
+                let remaining = contacts.filter { !toDelete.map(\.persistentModelID).contains($0.persistentModelID) }
+                ProfileService().mirrorContactsToAppGroup(remaining)
+            }
+        }
+        .navigationTitle("Contacts")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { showAddContact = true } label: {
+                    Image(systemName: "plus")
+                }
+            }
+        }
+        .sheet(isPresented: $showAddContact) {
+            AddContactView { newContact in
+                context.insert(newContact)
+                try? context.save()
+                ProfileService().mirrorContactsToAppGroup(contacts + [newContact])
+            }
+        }
+    }
+}
+
+struct AddContactView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var relationship = ""
+    @State private var tone = ToneStyle.casual
+    @State private var notes = ""
+
+    let onSave: (Contact) -> Void
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField("Name (as shown in thread header)", text: $name)
+                TextField("Relationship (e.g. manager, close friend)", text: $relationship)
+                Picker("Preferred tone", selection: $tone) {
+                    ForEach(ToneStyle.allCases, id: \.self) {
+                        Text($0.rawValue).tag($0)
+                    }
+                }
+                TextField("Notes (e.g. Currently on parental leave)",
+                          text: $notes, axis: .vertical)
+                    .lineLimit(2, reservesSpace: true)
+            }
+            .navigationTitle("New Contact")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        onSave(Contact(name: name, relationship: relationship,
+                                       preferredTone: tone, notes: notes))
+                        dismiss()
+                    }
+                    .disabled(name.isEmpty || relationship.isEmpty)
+                }
+            }
+        }
+    }
+}
+
+struct EditContactView: View {
+    @Environment(\.modelContext) private var context
+    @Query private var allContacts: [Contact]
+    @Bindable var contact: Contact
+
+    var body: some View {
+        Form {
+            TextField("Name", text: $contact.name)
+            TextField("Relationship", text: $contact.relationship)
+            Picker("Preferred tone", selection: $contact.preferredTone) {
+                ForEach(ToneStyle.allCases, id: \.self) {
+                    Text($0.rawValue).tag($0)
+                }
+            }
+            TextField("Notes", text: $contact.notes, axis: .vertical)
+                .lineLimit(2, reservesSpace: true)
+        }
+        .navigationTitle(contact.name)
+        .onChange(of: contact.name) { _, _ in syncContacts() }
+        .onChange(of: contact.relationship) { _, _ in syncContacts() }
+        .onChange(of: contact.notes) { _, _ in syncContacts() }
+        .onChange(of: contact.preferredTone) { _, _ in syncContacts() }
+    }
+
+    private func syncContacts() {
+        try? context.save()
+        ProfileService().mirrorContactsToAppGroup(allContacts)
+    }
+}
