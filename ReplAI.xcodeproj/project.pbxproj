@@ -21,6 +21,7 @@
 		F45515CE677718227581F4AA /* OCRServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E86ABA1D4340AEB6D84952F /* OCRServiceTests.swift */; };
 		F5CCD9A42F92AFF20009C35D /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F5CCD99A2F92AFF20009C35D /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F923C328EA58672E58AF5706 /* SharedProfileLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CBD8D6032D32417E1000201 /* SharedProfileLoader.swift */; };
+		FC01A6792B47E2E88CB3E032 /* SharedProfileLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CBD8D6032D32417E1000201 /* SharedProfileLoader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -357,6 +358,7 @@
 				B617A5CD5A0070ED3906BF1F /* ClaudeService.swift in Sources */,
 				3EC742D2E88931AB18EDC883 /* UserProfileDTO.swift in Sources */,
 				ED334EA4E4DA0C12DB491C1A /* ContactDTO.swift in Sources */,
+				FC01A6792B47E2E88CB3E032 /* SharedProfileLoader.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

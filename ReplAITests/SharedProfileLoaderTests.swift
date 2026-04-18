@@ -7,7 +7,13 @@ final class SharedProfileLoaderTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
+        // Clear state BEFORE initializing loader
+        UserDefaults(suiteName: testSuite)?.removePersistentDomain(forName: testSuite)
         loader = SharedProfileLoader(suiteName: testSuite)
+    }
+
+    override func tearDown() {
+        super.tearDown()
         UserDefaults(suiteName: testSuite)?.removePersistentDomain(forName: testSuite)
     }
 
@@ -47,18 +53,51 @@ final class SharedProfileLoaderTests: XCTestCase {
     }
 
     func testDetectContactMatchesFirstLine() throws {
-        let contacts = [ContactDTO(name: "Alice", relationship: "friend",
-                                    preferredTone: .casual, notes: "")]
-        let data = try JSONEncoder().encode(contacts)
-        UserDefaults(suiteName: testSuite)?.set(data, forKey: "contacts")
-
-        let ocrText = "Alice\nHey can we meet tomorrow?"
-        let detected = loader.detectContact(from: ocrText)
+        try storeContacts([ContactDTO(name: "Alice", relationship: "friend",
+                                       preferredTone: .casual, notes: "")])
+        let detected = loader.detectContact(from: "Alice\nHey can we meet tomorrow?")
         XCTAssertEqual(detected?.name, "Alice")
     }
 
+    func testDetectContactMatchesFullNameWithLastName() throws {
+        try storeContacts([ContactDTO(name: "Alice", relationship: "friend",
+                                       preferredTone: .casual, notes: "")])
+        // "Alice Johnson" in OCR should match contact "Alice"
+        let detected = loader.detectContact(from: "Alice Johnson\nHey!")
+        XCTAssertEqual(detected?.name, "Alice")
+    }
+
+    func testDetectContactDoesNotMatchSubstring() throws {
+        try storeContacts([ContactDTO(name: "Alice", relationship: "friend",
+                                       preferredTone: .casual, notes: "")])
+        // "Alicia" contains "Alice" but is a different name — should NOT match
+        let detected = loader.detectContact(from: "Alicia\nHello!")
+        XCTAssertNil(detected)
+    }
+
     func testDetectContactReturnsNilWhenNoMatch() {
-        let ocrText = "Unknown Person\nHello!"
-        XCTAssertNil(loader.detectContact(from: ocrText))
+        let detected = loader.detectContact(from: "Unknown Person\nHello!")
+        XCTAssertNil(detected)
+    }
+
+    func testDetectContactReturnsNilForEmptyFirstLine() throws {
+        try storeContacts([ContactDTO(name: "Alice", relationship: "friend",
+                                       preferredTone: .casual, notes: "")])
+        let detected = loader.detectContact(from: "\nHello!")
+        XCTAssertNil(detected)
+    }
+
+    func testDetectContactIsCaseInsensitive() throws {
+        try storeContacts([ContactDTO(name: "Alice", relationship: "friend",
+                                       preferredTone: .casual, notes: "")])
+        let detected = loader.detectContact(from: "alice\nHey!")
+        XCTAssertEqual(detected?.name, "Alice")
+    }
+
+    // MARK: - Helpers
+
+    private func storeContacts(_ contacts: [ContactDTO]) throws {
+        let data = try JSONEncoder().encode(contacts)
+        UserDefaults(suiteName: testSuite)?.set(data, forKey: "contacts")
     }
 }
