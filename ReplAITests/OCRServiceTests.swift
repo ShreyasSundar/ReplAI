@@ -28,6 +28,17 @@ final class OCRServiceTests: XCTestCase {
         }
     }
 
+    func testExtractTextFromBlankImageReturnsEmptyString() async throws {
+        // A pure white image has no text — OCR should return empty string, not throw
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 400, height: 100))
+        let blank = renderer.image { ctx in
+            UIColor.white.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 400, height: 100))
+        }
+        let result = try await service.extractText(from: blank)
+        XCTAssertEqual(result, "", "Expected empty string for blank image, got: \(result)")
+    }
+
     // MARK: - Helpers
 
     private func makeTextImage(_ text: String) -> UIImage {

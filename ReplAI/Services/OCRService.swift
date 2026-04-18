@@ -7,6 +7,8 @@ actor OCRService {
             throw OCRError.invalidImage
         }
 
+        let orientation = CGImagePropertyOrientation(image.imageOrientation)
+
         return try await withCheckedThrowingContinuation { continuation in
             let request = VNRecognizeTextRequest { request, error in
                 if let error {
@@ -22,9 +24,11 @@ actor OCRService {
             request.usesLanguageCorrection = true
             request.recognitionLanguages = ["en-US"]
 
+            let handler = VNImageRequestHandler(cgImage: cgImage, orientation: orientation, options: [:])
             do {
-                try VNImageRequestHandler(cgImage: cgImage, options: [:]).perform([request])
+                try handler.perform([request])
             } catch {
+                // perform() threw before invoking the callback — resume here
                 continuation.resume(throwing: error)
             }
         }
@@ -33,4 +37,20 @@ actor OCRService {
 
 enum OCRError: Error {
     case invalidImage
+}
+
+extension CGImagePropertyOrientation {
+    init(_ orientation: UIImage.Orientation) {
+        switch orientation {
+        case .up: self = .up
+        case .upMirrored: self = .upMirrored
+        case .down: self = .down
+        case .downMirrored: self = .downMirrored
+        case .left: self = .left
+        case .leftMirrored: self = .leftMirrored
+        case .right: self = .right
+        case .rightMirrored: self = .rightMirrored
+        @unknown default: self = .up
+        }
+    }
 }
