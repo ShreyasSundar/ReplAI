@@ -8,6 +8,7 @@ struct ShareTriageView: View {
     @State private var isLoading = true
     @State private var errorMessage: String?
     @State private var progressStatus = ""
+    @State private var isDismissed = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -64,8 +65,12 @@ struct ShareTriageView: View {
                     Task { await runTriage() }
                 }
                 .buttonStyle(.borderedProminent)
-                Button("Dismiss", action: onDismiss)
-                    .buttonStyle(.bordered)
+                Button("Dismiss") {
+                    guard !isDismissed else { return }
+                    isDismissed = true
+                    onDismiss()
+                }
+                .buttonStyle(.bordered)
             }
         }
         .padding(24)
@@ -183,13 +188,19 @@ struct ShareTriageView: View {
                 // Auto-copy top draft to clipboard
                 if let topDraft = triageResult.drafts.first {
                     UIPasteboard.general.string = topDraft.text
-                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    let generator = UIImpactFeedbackGenerator(style: .medium)
+                    generator.prepare()
+                    generator.impactOccurred()
                 }
             }
 
             // Auto-dismiss after 1.5s — user returns to original app and pastes
             try? await Task.sleep(for: .seconds(1.5))
-            await MainActor.run { onDismiss() }
+            await MainActor.run {
+                guard !isDismissed else { return }
+                isDismissed = true
+                onDismiss()
+            }
 
         } catch ClaudeError.missingApiKey {
             await MainActor.run {
@@ -198,7 +209,7 @@ struct ShareTriageView: View {
             }
         } catch {
             await MainActor.run {
-                errorMessage = "Something went wrong. Check your API key in Settings."
+                errorMessage = "Something went wrong. Please try again."
                 isLoading = false
             }
         }
