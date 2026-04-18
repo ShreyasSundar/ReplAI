@@ -61,7 +61,7 @@ final class ClaudeServiceTests: XCTestCase {
         let prompt = await service.buildSystemPrompt(profile: profile, contact: nil)
         XCTAssertTrue(prompt.contains("Shreyas"))
         XCTAssertTrue(prompt.contains("calls after 6pm"))
-        XCTAssertTrue(prompt.contains("Casual"))
+        XCTAssertTrue(prompt.contains(ToneStyle.casual.rawValue))
     }
 
     func testBuildSystemPromptIncludesContactContext() async {

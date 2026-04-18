@@ -12,6 +12,9 @@ actor ClaudeService {
     ) async throws -> TriageResult {
         let systemPrompt = buildSystemPrompt(profile: profile, contact: contact)
 
+        let key = apiKey()
+        guard !key.isEmpty else { throw ClaudeError.missingApiKey }
+
         let body: [String: Any] = [
             "model": model,
             "max_tokens": 1024,
@@ -33,7 +36,7 @@ actor ClaudeService {
         var request = URLRequest(url: apiURL)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue(apiKey(), forHTTPHeaderField: "x-api-key")
+        request.setValue(key, forHTTPHeaderField: "x-api-key")
         request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
         request.setValue("prompt-caching-2024-07-31", forHTTPHeaderField: "anthropic-beta")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
@@ -41,7 +44,8 @@ actor ClaudeService {
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse,
               httpResponse.statusCode == 200 else {
-            throw ClaudeError.apiError
+            let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            throw ClaudeError.apiError(statusCode: code)
         }
 
         return try parseResponse(data)
@@ -145,6 +149,7 @@ actor ClaudeService {
 }
 
 enum ClaudeError: Error, Equatable {
-    case apiError
+    case apiError(statusCode: Int)
     case parseError
+    case missingApiKey
 }
