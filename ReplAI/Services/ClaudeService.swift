@@ -28,10 +28,11 @@ actor ClaudeService {
         messages: [ConversationMessage],
         profile: UserProfileDTO,
         contact: ContactDTO?,
-        existingTopics: [String] = []
+        existingTopics: [String] = [],
+        card: ThreadContextCardDTO? = nil
     ) async throws -> TriageResult {
         let transcript = ConversationMessage.formatTranscript(messages)
-        let systemPrompt = buildSystemPrompt(profile: profile, contact: contact, existingTopics: existingTopics)
+        let systemPrompt = buildSystemPrompt(profile: profile, contact: contact, existingTopics: existingTopics, card: card)
 
         let key = apiKey()
         guard !key.isEmpty else { throw ClaudeError.missingApiKey }
@@ -225,17 +226,22 @@ actor ClaudeService {
         struct TriageJSON: Decodable {
             let summary: String
             let urgency: String
-            let drafts: [DraftReply]
             let topics: [String]
+            let drafts: [DraftReply]
+            let contextUpdate: ContextUpdate?
 
-            enum CodingKeys: String, CodingKey { case summary, urgency, drafts, topics }
+            enum CodingKeys: String, CodingKey {
+                case summary, urgency, topics, drafts
+                case contextUpdate = "context_update"
+            }
 
             init(from decoder: Decoder) throws {
                 let c = try decoder.container(keyedBy: CodingKeys.self)
                 summary = try c.decode(String.self, forKey: .summary)
                 urgency = try c.decode(String.self, forKey: .urgency)
-                drafts = try c.decode([DraftReply].self, forKey: .drafts)
                 topics = (try? c.decode([String].self, forKey: .topics)) ?? []
+                drafts = try c.decode([DraftReply].self, forKey: .drafts)
+                contextUpdate = try? c.decode(ContextUpdate.self, forKey: .contextUpdate)
             }
         }
 
@@ -263,12 +269,18 @@ actor ClaudeService {
             summary: triage.summary,
             urgency: UrgencyLevel(rawValue: triage.urgency) ?? .medium,
             topics: triage.topics,
-            drafts: triage.drafts
+            drafts: triage.drafts,
+            contextUpdate: triage.contextUpdate
         )
     }
 
     // Internal — exposed for testing
-    func buildSystemPrompt(profile: UserProfileDTO, contact: ContactDTO?, existingTopics: [String] = []) -> String {
+    func buildSystemPrompt(
+        profile: UserProfileDTO,
+        contact: ContactDTO?,
+        existingTopics: [String] = [],
+        card: ThreadContextCardDTO? = nil
+    ) -> String {
         let now = Date()
         let today = ISO8601DateFormatter().string(from: now).prefix(10) // "YYYY-MM-DD"
         let timeFormatter = DateFormatter()
@@ -339,6 +351,29 @@ actor ClaudeService {
         topics: 1-3 short noun phrases describing this conversation. Saved for future context with this contact.
         drafts: exactly 3 options, in this order: direct first (efficient, no filler — this is the default), then casual (warm + brief), then witty (light/playful only if the relationship allows; otherwise a brief acknowledgement).
         """
+
+        if let card {
+            var block = "\n\nTHREAD CONTEXT (from prior conversations in this exact thread):"
+            if !card.facts.isEmpty {
+                block += "\nFacts:"
+                for fact in card.facts { block += "\n  - \(fact)" }
+            }
+            if !card.openLoops.isEmpty {
+                block += "\nOpen loops (still unresolved):"
+                let f = DateFormatter()
+                f.dateFormat = "yyyy-MM-dd"
+                for loop in card.openLoops {
+                    block += "\n  - \(loop.text) (added \(f.string(from: loop.addedDate)))"
+                }
+            }
+            if !card.topics.isEmpty {
+                block += "\nRecent topics: \(card.topics.joined(separator: ", "))"
+            }
+            if !card.notes.isEmpty {
+                block += "\nNotes:\n\(card.notes)"
+            }
+            prompt += block
+        }
 
         return prompt
     }
