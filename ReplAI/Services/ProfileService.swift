@@ -27,4 +27,23 @@ struct ProfileService {
         guard let data = try? JSONEncoder().encode(dtos) else { return }
         defaults?.set(data, forKey: "contact_topics")
     }
+
+    func mirrorThreadCardsToAppGroup(_ cards: [ThreadContextCard]) {
+        let dtos = cards.map { card in
+            ThreadContextCardDTO(
+                threadID: card.threadID,
+                threadKind: card.threadKind,
+                displayTitle: card.displayTitle,
+                participants: card.participants,
+                facts: card.facts,
+                openLoops: card.openLoops,
+                topics: card.topics,
+                notes: card.notes,
+                lastTriaged: card.lastTriaged,
+                createdAt: card.createdAt
+            )
+        }
+        guard let data = try? JSONEncoder().encode(dtos) else { return }
+        UserDefaults(suiteName: appGroup)?.set(data, forKey: "thread_context_cards")
+    }
 }

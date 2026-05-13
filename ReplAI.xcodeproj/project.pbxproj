@@ -35,6 +35,7 @@
 		B617A5CD5A0070ED3906BF1F /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9F61CF949E40C61F461E7C /* ClaudeService.swift */; };
 		BB214EED96872CF5E299D4F9 /* ConversationMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B043EAA4C4B091945DEF4CAF /* ConversationMessage.swift */; };
 		E35BBEA55F3D119D27F1D651 /* UserProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCD797607B681D909489A14 /* UserProfileTests.swift */; };
+		E3AB94875437068D6CCB3EB6 /* SharedProfileLoaderThreadCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C734B1CD1F19EA9ECFA95442 /* SharedProfileLoaderThreadCardTests.swift */; };
 		ED334EA4E4DA0C12DB491C1A /* ContactDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48CA139345037A009E07F795 /* ContactDTO.swift */; };
 		F45515CE677718227581F4AA /* OCRServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E86ABA1D4340AEB6D84952F /* OCRServiceTests.swift */; };
 		F5CCD9A42F92AFF20009C35D /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F5CCD99A2F92AFF20009C35D /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -110,6 +111,7 @@
 		B043EAA4C4B091945DEF4CAF /* ConversationMessage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConversationMessage.swift; path = ReplAI/Models/ConversationMessage.swift; sourceTree = "<group>"; };
 		B15F69AF9949C575E286C524 /* ContextUpdateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContextUpdateTests.swift; path = ReplAITests/ContextUpdateTests.swift; sourceTree = "<group>"; };
 		C1D86CA8B82FE09CD5BB9AAA /* UserProfileDTO.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UserProfileDTO.swift; path = ReplAI/Models/UserProfileDTO.swift; sourceTree = "<group>"; };
+		C734B1CD1F19EA9ECFA95442 /* SharedProfileLoaderThreadCardTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedProfileLoaderThreadCardTests.swift; sourceTree = "<group>"; };
 		CD4D8901BD0B5D118DF765CB /* ThreadContextCardTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ThreadContextCardTests.swift; path = ReplAITests/ThreadContextCardTests.swift; sourceTree = "<group>"; };
 		D1E2F30415263748596A7B8C /* ClaudeServiceContextTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClaudeServiceContextTests.swift; sourceTree = "<group>"; };
 		D9F37D03F4108CE9B4689D44 /* ContextCardUpdater.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContextCardUpdater.swift; path = ReplAI/Services/ContextCardUpdater.swift; sourceTree = "<group>"; };
@@ -240,6 +242,7 @@
 				DB44D6368AB3993BEB5F3212 /* ThreadHeaderExtractionTests.swift */,
 				D1E2F30415263748596A7B8C /* ClaudeServiceContextTests.swift */,
 				31D1B2EA586402E17ED38CE8 /* ContextCardMigrationTests.swift */,
+				C734B1CD1F19EA9ECFA95442 /* SharedProfileLoaderThreadCardTests.swift */,
 			);
 			path = ReplAITests;
 			sourceTree = "<group>";
@@ -481,6 +484,7 @@
 				AF6F6201872F7C2F7F336F06 /* ThreadHeaderExtractionTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* ClaudeServiceContextTests.swift in Sources */,
 				2F69CF7EC3882AF8F3400048 /* ContextCardMigrationTests.swift in Sources */,
+				E3AB94875437068D6CCB3EB6 /* SharedProfileLoaderThreadCardTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
