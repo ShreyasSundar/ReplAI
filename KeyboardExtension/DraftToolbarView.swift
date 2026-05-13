@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct DraftPickerView: View {
+    let hasFullAccess: Bool
     let onInsert: (String) -> Void
-    let onDismiss: () -> Void
 
     private enum PickerState {
         case loading, noAccess, empty, loaded([DraftReply])
@@ -26,11 +26,6 @@ struct DraftPickerView: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
             Spacer()
-            Button(action: onDismiss) {
-                Image(systemName: "keyboard.chevron.compact.down")
-                    .font(.system(size: 16))
-                    .foregroundStyle(.secondary)
-            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -40,7 +35,8 @@ struct DraftPickerView: View {
     private var content: some View {
         switch pickerState {
         case .loading:
-            Spacer()
+            ProgressView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .noAccess:
             infoText("Enable Full Access in Settings → General → Keyboard → ReplAI")
         case .empty:
@@ -91,12 +87,10 @@ struct DraftPickerView: View {
     }
 
     private func loadDrafts() {
-        let hasFullAccess = UserDefaults(suiteName: "group.com.PersonalAI.ReplAI") != nil
         guard hasFullAccess else {
             pickerState = .noAccess
             return
         }
-        // UserDefaults is memory-backed; JSONDecoder on ~100 bytes is negligible on main actor
         let drafts = EphemeralStore().load()?.result.drafts ?? []
         pickerState = drafts.isEmpty ? .empty : .loaded(drafts)
     }

@@ -31,7 +31,6 @@
 		F45515CE677718227581F4AA /* OCRServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E86ABA1D4340AEB6D84952F /* OCRServiceTests.swift */; };
 		F5CCD9A42F92AFF20009C35D /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F5CCD99A2F92AFF20009C35D /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F5CCDE412F991AD90009C35D /* KeyboardExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F5CCDE3A2F991AD90009C35D /* KeyboardExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		F5CCDEF22F991F8A0009C35D /* KeyboardKit in Frameworks */ = {isa = PBXBuildFile; productRef = F5CCDEF12F991F8A0009C35D /* KeyboardKit */; };
 		F7A67F6E480F5F8067DB4933 /* EphemeralStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58AE305A53FC143E485DF3EA /* EphemeralStore.swift */; };
 		F923C328EA58672E58AF5706 /* SharedProfileLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CBD8D6032D32417E1000201 /* SharedProfileLoader.swift */; };
 /* End PBXBuildFile section */
@@ -193,7 +192,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F5CCDEF22F991F8A0009C35D /* KeyboardKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -359,7 +357,6 @@
 			);
 			name = KeyboardExtension;
 			packageProductDependencies = (
-				F5CCDEF12F991F8A0009C35D /* KeyboardKit */,
 			);
 			productName = KeyboardExtension;
 			productReference = F5CCDE3A2F991AD90009C35D /* KeyboardExtension.appex */;
@@ -396,7 +393,6 @@
 			mainGroup = F5CCD97D2F92ADDF0009C35D;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				F5CCDE4C2F991C110009C35D /* XCRemoteSwiftPackageReference "KeyboardKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F5CCD9872F92ADDF0009C35D /* Products */;
@@ -924,24 +920,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		F5CCDE4C2F991C110009C35D /* XCRemoteSwiftPackageReference "KeyboardKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/KeyboardKit/KeyboardKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 10.4.1;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		F5CCDEF12F991F8A0009C35D /* KeyboardKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F5CCDE4C2F991C110009C35D /* XCRemoteSwiftPackageReference "KeyboardKit" */;
-			productName = KeyboardKit;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F5CCD97E2F92ADDF0009C35D /* Project object */;
 }
