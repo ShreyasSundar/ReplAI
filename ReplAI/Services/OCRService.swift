@@ -41,6 +41,42 @@ actor OCRService {
         let messages = try await extractMessages(from: image)
         return messages.map(\.text).joined(separator: "\n")
     }
+
+    func extractThreadHeader(from image: UIImage) async throws -> String? {
+        let (cgImage, orientation) = await MainActor.run {
+            (image.cgImage, CGImagePropertyOrientation(image.imageOrientation))
+        }
+        guard let cgImage else { throw OCRError.invalidImage }
+
+        return try await withCheckedThrowingContinuation { continuation in
+            let request = VNRecognizeTextRequest { request, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+                let observations = request.results as? [VNRecognizedTextObservation] ?? []
+                let candidates: [ContextCardUpdater.HeaderCandidate] = observations.compactMap { obs in
+                    guard let text = obs.topCandidates(1).first?.string, !text.isEmpty else { return nil }
+                    return ContextCardUpdater.HeaderCandidate(
+                        text: text,
+                        midX: obs.boundingBox.midX,
+                        midY: obs.boundingBox.midY
+                    )
+                }
+                continuation.resume(returning: ContextCardUpdater.selectHeader(from: candidates))
+            }
+            request.recognitionLevel = .accurate
+            request.usesLanguageCorrection = true
+            request.recognitionLanguages = ["en-US"]
+
+            let handler = VNImageRequestHandler(cgImage: cgImage, orientation: orientation, options: [:])
+            do {
+                try handler.perform([request])
+            } catch {
+                continuation.resume(throwing: error)
+            }
+        }
+    }
 }
 
 enum OCRError: Error {
