@@ -18,12 +18,15 @@ struct ContactsView: View {
                     }
                 }
             }
-            .onDelete { indexSet in
-                let toDelete = indexSet.map { contacts[$0] }
-                toDelete.forEach { context.delete($0) }
-                try? context.save()
-                let remaining = contacts.filter { !toDelete.map(\.persistentModelID).contains($0.persistentModelID) }
-                ProfileService().mirrorContactsToAppGroup(remaining)
+            .onDelete(perform: deleteContact)
+        }
+        .overlay {
+            if contacts.isEmpty {
+                ContentUnavailableView(
+                    "No Contacts",
+                    systemImage: "person.crop.circle.badge.plus",
+                    description: Text("Add contacts to get personalized reply drafts.")
+                )
             }
         }
         .navigationTitle("Contacts")
@@ -38,9 +41,21 @@ struct ContactsView: View {
             AddContactView { newContact in
                 context.insert(newContact)
                 try? context.save()
-                ProfileService().mirrorContactsToAppGroup(contacts + [newContact])
             }
         }
+        .onChange(of: contacts) { _, newContacts in
+            ProfileService().mirrorContactsToAppGroup(newContacts)
+        }
+    }
+
+    private func deleteContact(at offsets: IndexSet) {
+        for index in offsets {
+            let contact = contacts[index]
+            context.delete(contact)
+        }
+        // Mirror remaining contacts (filter deleted indices out)
+        let remaining = contacts.enumerated().filter { !offsets.contains($0.offset) }.map { $0.element }
+        ProfileService().mirrorContactsToAppGroup(remaining)
     }
 }
 
@@ -88,7 +103,12 @@ struct AddContactView: View {
 struct EditContactView: View {
     @Environment(\.modelContext) private var context
     @Query private var allContacts: [Contact]
+    @Query private var allTopics: [ContactTopics]
     @Bindable var contact: Contact
+
+    private var topicCount: Int {
+        allTopics.first { $0.contactName == contact.name }?.topics.count ?? 0
+    }
 
     var body: some View {
         Form {
@@ -101,6 +121,12 @@ struct EditContactView: View {
             }
             TextField("Notes", text: $contact.notes, axis: .vertical)
                 .lineLimit(2, reservesSpace: true)
+
+            Section {
+                NavigationLink("Topics (\(topicCount) learned)") {
+                    ContactTopicsView(contactName: contact.name)
+                }
+            }
         }
         .navigationTitle(contact.name)
         .onChange(of: contact.name) { _, _ in syncContacts() }

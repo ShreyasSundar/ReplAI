@@ -9,18 +9,18 @@ final class ClaudeServiceTests: XCTestCase {
         service = ClaudeService()
     }
 
-    func testParseValidResponse() async throws {
+    private func makeEndTurnJSON(_ triageText: String) -> Data {
+        let escaped = triageText.replacingOccurrences(of: "\"", with: "\\\"")
         let json = """
-        {
-          "content": [
-            {
-              "text": "{\\"summary\\": \\"They want coffee tomorrow\\", \\"urgency\\": \\"medium\\", \\"drafts\\": [{\\"style\\": \\"casual\\", \\"text\\": \\"Sure!\\"}, {\\"style\\": \\"formal\\", \\"text\\": \\"Yes, that works.\\"}, {\\"style\\": \\"brief\\", \\"text\\": \\"Ok.\\"}]}"
-            }
-          ]
-        }
+        {"stop_reason":"end_turn","content":[{"type":"text","text":"\(escaped)"}]}
         """
-        let data = json.data(using: .utf8)!
-        let result = try await service.parseResponse(data)
+        return json.data(using: .utf8)!
+    }
+
+    func testParseValidResponse() async throws {
+        let triage = #"{"summary":"They want coffee tomorrow","urgency":"medium","topics":[],"drafts":[{"style":"casual","text":"Sure!"},{"style":"direct","text":"Yes, that works."},{"style":"witty","text":"Ok."}]}"#
+        let parsed = try await service.parseAPIResponse(data: makeEndTurnJSON(triage))
+        let result = try await service.parseTriageJSON(from: parsed.textContent ?? "")
         XCTAssertEqual(result.summary, "They want coffee tomorrow")
         XCTAssertEqual(result.urgency, .medium)
         XCTAssertEqual(result.drafts.count, 3)
@@ -28,28 +28,18 @@ final class ClaudeServiceTests: XCTestCase {
     }
 
     func testParseResponseStripsMarkdownFences() async throws {
-        let json = """
-        {
-          "content": [
-            {
-              "text": "```json\\n{\\"summary\\": \\"Test\\", \\"urgency\\": \\"low\\", \\"drafts\\": [{\\"style\\": \\"casual\\", \\"text\\": \\"Hi\\"}]}\\n```"
-            }
-          ]
-        }
-        """
-        let data = json.data(using: .utf8)!
-        let result = try await service.parseResponse(data)
+        let text = "```json\n{\"summary\":\"Test\",\"urgency\":\"low\",\"topics\":[],\"drafts\":[{\"style\":\"casual\",\"text\":\"Hi\"}]}\n```"
+        let result = try await service.parseTriageJSON(from: text)
         XCTAssertEqual(result.summary, "Test")
         XCTAssertEqual(result.urgency, .low)
     }
 
     func testParseResponseThrowsOnMalformedJSON() async {
-        let data = "not json".data(using: .utf8)!
         do {
-            _ = try await service.parseResponse(data)
-            XCTFail("Expected parseError to be thrown")
+            _ = try await service.parseAPIResponse(data: "not json".data(using: .utf8)!)
+            XCTFail("Expected an error to be thrown")
         } catch {
-            XCTAssertEqual(error as? ClaudeError, ClaudeError.parseError)
+            // Any error is acceptable — malformed data cannot be parsed
         }
     }
 

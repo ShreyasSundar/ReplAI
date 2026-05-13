@@ -2,12 +2,11 @@ import Vision
 import UIKit
 
 actor OCRService {
-    func extractText(from image: UIImage) async throws -> String {
-        guard let cgImage = image.cgImage else {
-            throw OCRError.invalidImage
+    func extractMessages(from image: UIImage) async throws -> [ConversationMessage] {
+        let (cgImage, orientation) = await MainActor.run {
+            (image.cgImage, CGImagePropertyOrientation(image.imageOrientation))
         }
-
-        let orientation = CGImagePropertyOrientation(image.imageOrientation)
+        guard let cgImage else { throw OCRError.invalidImage }
 
         return try await withCheckedThrowingContinuation { continuation in
             let request = VNRecognizeTextRequest { request, error in
@@ -15,10 +14,15 @@ actor OCRService {
                     continuation.resume(throwing: error)
                     return
                 }
-                let text = (request.results as? [VNRecognizedTextObservation])?
-                    .compactMap { $0.topCandidates(1).first?.string }
-                    .joined(separator: "\n") ?? ""
-                continuation.resume(returning: text)
+                let observations = request.results as? [VNRecognizedTextObservation] ?? []
+                // Vision origin is bottom-left; higher midY = top of screen = older message.
+                let sorted = observations.sorted { $0.boundingBox.midY > $1.boundingBox.midY }
+                let messages: [ConversationMessage] = sorted.compactMap { obs in
+                    guard let text = obs.topCandidates(1).first?.string, !text.isEmpty else { return nil }
+                    let sender = ConversationMessage.Sender.classify(normalizedMidX: obs.boundingBox.midX)
+                    return ConversationMessage(text: text, sender: sender)
+                }
+                continuation.resume(returning: messages)
             }
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
@@ -28,10 +32,14 @@ actor OCRService {
             do {
                 try handler.perform([request])
             } catch {
-                // perform() threw before invoking the callback — resume here
                 continuation.resume(throwing: error)
             }
         }
+    }
+
+    func extractText(from image: UIImage) async throws -> String {
+        let messages = try await extractMessages(from: image)
+        return messages.map(\.text).joined(separator: "\n")
     }
 }
 

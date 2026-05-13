@@ -9,6 +9,7 @@ struct ShareTriageView: View {
     @State private var errorMessage: String?
     @State private var progressStatus = ""
     @State private var isDismissed = false
+    @State private var copiedDraftID: UUID?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -82,11 +83,14 @@ struct ShareTriageView: View {
                 summaryCard(result.summary)
                 urgencyRow(result.urgency)
                 draftsSection(result.drafts)
-                Text("Top reply copied to clipboard — return to your app and paste.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.bottom, 8)
+                Button("Dismiss") {
+                    guard !isDismissed else { return }
+                    isDismissed = true
+                    onDismiss()
+                }
+                .buttonStyle(.bordered)
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, 8)
             }
             .padding()
         }
@@ -137,33 +141,61 @@ struct ShareTriageView: View {
     }
 
     private func draftCard(_ draft: DraftReply) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(draft.style.capitalized)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+        let isCopied = copiedDraftID == draft.id
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(draft.style.capitalized)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button {
+                    let defaults = UserDefaults(suiteName: "group.com.PersonalAI.ReplAI")
+                    defaults?.set(draft.text, forKey: "pending_draft_copy")
+                    defaults?.synchronize()
+                    let generator = UIImpactFeedbackGenerator(style: .medium)
+                    generator.prepare()
+                    generator.impactOccurred()
+                    copiedDraftID = draft.id
+                    Task {
+                        try? await Task.sleep(for: .seconds(2))
+                        if copiedDraftID == draft.id { copiedDraftID = nil }
+                    }
+                } label: {
+                    Label(isCopied ? "Saved" : "Copy", systemImage: isCopied ? "checkmark" : "doc.on.doc")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(isCopied ? .green : .accentColor)
+                }
+                .buttonStyle(.borderless)
+            }
             Text(draft.text)
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(isCopied ? Color.green.opacity(0.5) : Color.clear, lineWidth: 1.5)
+        )
     }
 
     // MARK: - Triage Logic
 
     private func runTriage() async {
+        EphemeralStore().clear()
         let ocr = OCRService()
         let claude = ClaudeService()
         let loader = SharedProfileLoader()
 
-        var text: String
+        let cleanMessages: [ConversationMessage]
         do {
-            let raw = try await ocr.extractText(from: image)
-            // Strip non-ASCII to avoid emoji garbling OCR output
-            text = raw.unicodeScalars
-                .filter { $0.isASCII }
-                .map { Character($0) }
-                .reduce("") { $0 + String($1) }
+            let rawMessages = try await ocr.extractMessages(from: image)
+            cleanMessages = rawMessages.map {
+                ConversationMessage(
+                    text: $0.text.unicodeScalars.filter { $0.isASCII }.map { Character($0) }.reduce("") { $0 + String($1) },
+                    sender: $0.sender
+                )
+            }
         } catch {
             await MainActor.run {
                 errorMessage = "Could not read the screenshot. Try again."
@@ -172,34 +204,44 @@ struct ShareTriageView: View {
             return
         }
 
+        guard !cleanMessages.isEmpty else {
+            await MainActor.run {
+                errorMessage = "No text found in the screenshot."
+                isLoading = false
+            }
+            return
+        }
+
         let profile = loader.loadProfile()
-        let contact = loader.detectContact(from: text)
+        let joinedText = cleanMessages.map(\.text).joined(separator: "\n")
+        let contact = loader.detectContact(from: joinedText)
+        let existingTopics = contact.map { loader.loadTopics(for: $0.name) } ?? []
+
+        await claude.setProgressCallback { [self] status in
+            Task { @MainActor in progressStatus = status }
+        }
 
         do {
             let triageResult = try await claude.triage(
-                conversationText: text,
+                messages: cleanMessages,
                 profile: profile,
-                contact: contact
+                contact: contact,
+                existingTopics: existingTopics
             )
+            EphemeralStore().save(triageResult)
+            if let topDraft = triageResult.drafts.first?.text, !topDraft.isEmpty {
+                let defaults = UserDefaults(suiteName: "group.com.PersonalAI.ReplAI")
+                defaults?.set(topDraft, forKey: "pending_draft_copy")
+                defaults?.synchronize()
+            }
+            if let contactName = contact?.name, !triageResult.topics.isEmpty {
+                let update = ContactTopicsDTO(contactName: contactName, topics: triageResult.topics)
+                UserDefaults(suiteName: "group.com.PersonalAI.ReplAI")?
+                    .set(try? JSONEncoder().encode(update), forKey: "pending_topics_update")
+            }
             await MainActor.run {
                 result = triageResult
                 isLoading = false
-
-                // Auto-copy top draft to clipboard
-                if let topDraft = triageResult.drafts.first {
-                    UIPasteboard.general.string = topDraft.text
-                    let generator = UIImpactFeedbackGenerator(style: .medium)
-                    generator.prepare()
-                    generator.impactOccurred()
-                }
-            }
-
-            // Auto-dismiss after 1.5s — user returns to original app and pastes
-            try? await Task.sleep(for: .seconds(1.5))
-            await MainActor.run {
-                guard !isDismissed else { return }
-                isDismissed = true
-                onDismiss()
             }
 
         } catch ClaudeError.missingApiKey {

@@ -5,9 +5,9 @@ struct ProfileService {
     private let appGroup = "group.com.PersonalAI.ReplAI"
     private var defaults: UserDefaults? { UserDefaults(suiteName: appGroup) }
 
-    func saveProfile(_ profile: UserProfile, context: ModelContext) {
+    func saveProfile(_ profile: UserProfile, context: ModelContext) throws {
         context.insert(profile)
-        try? context.save()
+        try context.save()
         mirrorProfileToAppGroup(profile)
     }
 
@@ -20,5 +20,11 @@ struct ProfileService {
         let dtos = contacts.map { ContactDTO(from: $0) }
         guard let data = try? JSONEncoder().encode(dtos) else { return }
         defaults?.set(data, forKey: "contacts")
+    }
+
+    func mirrorTopicsToAppGroup(_ topics: [ContactTopics]) {
+        let dtos = topics.map { ContactTopicsDTO(contactName: $0.contactName, topics: $0.topics) }
+        guard let data = try? JSONEncoder().encode(dtos) else { return }
+        defaults?.set(data, forKey: "contact_topics")
     }
 }

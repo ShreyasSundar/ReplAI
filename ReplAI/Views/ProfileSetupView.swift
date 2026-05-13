@@ -74,7 +74,7 @@ struct ProfileSetupView: View {
             additionalContext: additionalContext,
             isOnboarded: true
         )
-        ProfileService().saveProfile(profile, context: context)
+        try? ProfileService().saveProfile(profile, context: context)
         onComplete()
     }
 }

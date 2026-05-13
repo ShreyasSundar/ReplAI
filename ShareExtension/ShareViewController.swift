@@ -15,20 +15,13 @@ class ShareViewController: UIViewController {
             close(); return
         }
 
-        let imageType = UTType.image.identifier
-        guard attachment.hasItemConformingToTypeIdentifier(imageType) else {
+        guard attachment.hasItemConformingToTypeIdentifier(UTType.image.identifier) else {
             close(); return
         }
 
-        attachment.loadItem(forTypeIdentifier: imageType) { [weak self] data, _ in
+        attachment.loadObject(ofClass: UIImage.self) { [weak self] reading, error in
             DispatchQueue.main.async {
-                var image: UIImage?
-                if let url = data as? URL {
-                    image = UIImage(contentsOfFile: url.path)
-                } else if let uiImage = data as? UIImage {
-                    image = uiImage
-                }
-                guard let image else { self?.close(); return }
+                guard let image = reading as? UIImage else { self?.close(); return }
                 self?.presentTriageSheet(for: image)
             }
         }
