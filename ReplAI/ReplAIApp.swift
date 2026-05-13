@@ -18,8 +18,15 @@ struct ReplAIApp: App {
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                     flushPendingDraftCopy()
                 }
+                .task(id: "migrate-thread-cards") {
+                    await MainActor.run {
+                        if let container = try? ModelContainer(for: UserProfile.self, Contact.self, ContactTopics.self, ThreadContextCard.self) {
+                            ContextCardMigrator().migrate(context: container.mainContext)
+                        }
+                    }
+                }
         }
-        .modelContainer(for: [UserProfile.self, Contact.self, ContactTopics.self])
+        .modelContainer(for: [UserProfile.self, Contact.self, ContactTopics.self, ThreadContextCard.self])
     }
 }
 
