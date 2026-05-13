@@ -10,11 +10,12 @@ enum ContextCardUpdater {
         let midY: Double
     }
 
+    /// Mutates `card` in place; caller's ModelContext picks up the changes.
     #if !REPLAI_EXTENSION
     static func apply(update: ContextUpdate, topicsToMerge: [String], to card: ThreadContextCard) {
-        // 1. Remove facts (case-insensitive exact)
-        let toRemove = Set(update.factsToRemove.map { $0.lowercased() })
-        card.facts.removeAll { toRemove.contains($0.lowercased()) }
+        // 1. Remove facts (case-insensitive exact, trim-tolerant)
+        let toRemove = Set(update.factsToRemove.map { normalize($0) })
+        card.facts.removeAll { toRemove.contains(normalize($0)) }
 
         // 2. Close loops (case-insensitive substring; unique match only)
         for closeText in update.openLoopsToClose {
@@ -27,10 +28,14 @@ enum ContextCardUpdater {
             }
         }
 
-        // 3. Add facts (case-insensitive dedupe)
-        let existingFactsLowered = Set(card.facts.map { $0.lowercased() })
-        for fact in update.factsToAdd where !existingFactsLowered.contains(fact.lowercased()) {
-            card.facts.append(fact)
+        // 3. Add facts (trim, skip empty, case-insensitive dedupe within delta + against card)
+        var seen = Set(card.facts.map { normalize($0) })
+        for fact in update.factsToAdd {
+            let trimmed = fact.trimmingCharacters(in: .whitespacesAndNewlines)
+            let key = trimmed.lowercased()
+            guard !trimmed.isEmpty, !seen.contains(key) else { continue }
+            card.facts.append(trimmed)
+            seen.insert(key)
         }
 
         // 4. Add open loops (stamp date here)
@@ -43,21 +48,30 @@ enum ContextCardUpdater {
             card.notes = card.notes.isEmpty ? update.notesAppend : "\(card.notes)\n\n\(update.notesAppend)"
         }
 
-        // 6. Topics merge
-        let existingTopicsLowered = Set(card.topics.map { $0.lowercased() })
-        for topic in topicsToMerge where !existingTopicsLowered.contains(topic.lowercased()) {
-            card.topics.append(topic.lowercased())
+        // 6. Topics merge (trim, skip empty, dedupe within delta + against card, stored lowercased)
+        var seenTopics = Set(card.topics.map { normalize($0) })
+        for topic in topicsToMerge {
+            let key = normalize(topic)
+            guard !key.isEmpty, !seenTopics.contains(key) else { continue }
+            card.topics.append(key)
+            seenTopics.insert(key)
         }
 
         card.lastTriaged = Date()
     }
     #endif
 
+    private static func normalize(_ s: String) -> String {
+        s.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
     static func inferThreadKind(from messages: [ConversationMessage], participantHint: Int = 0) -> ThreadKind {
         if participantHint >= 2 { return .group }
         return .oneOnOne
     }
 
+    // midY uses strict `>` (top ~15%) while midX uses inclusive bounds — asymmetric on purpose;
+    // OCR floats rarely land exactly on .85 so the practical difference is nil.
     static func selectHeader(from candidates: [HeaderCandidate]) -> String? {
         let topBand = candidates.filter { $0.midY > 0.85 }
         guard let top = topBand.max(by: { $0.midY < $1.midY }) else { return nil }

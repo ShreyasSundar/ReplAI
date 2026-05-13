@@ -94,6 +94,49 @@ final class ContextDeltaApplyTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(card.lastTriaged.timeIntervalSince(before), 0)
     }
 
+    func test_apply_addFact_leadingWhitespace_dedupesAgainstTrimmed() {
+        let card = makeCard()
+        let update = ContextUpdate(factsToAdd: ["  lives in NYC"])
+        ContextCardUpdater.apply(update: update, topicsToMerge: [], to: card)
+        XCTAssertEqual(card.facts, ["lives in NYC", "works at Anthropic"])
+    }
+
+    func test_apply_addFact_emptyAfterTrim_isSkipped() {
+        let card = makeCard()
+        let originalCount = card.facts.count
+        let update = ContextUpdate(factsToAdd: ["   ", "\n\t"])
+        ContextCardUpdater.apply(update: update, topicsToMerge: [], to: card)
+        XCTAssertEqual(card.facts.count, originalCount)
+    }
+
+    func test_apply_addFact_intraDeltaDuplicates_dedupe() {
+        let card = makeCard()
+        let update = ContextUpdate(factsToAdd: ["NYC bagels", "nyc bagels", "NYC BAGELS"])
+        ContextCardUpdater.apply(update: update, topicsToMerge: [], to: card)
+        XCTAssertEqual(card.facts.filter { $0.lowercased() == "nyc bagels" }.count, 1)
+    }
+
+    func test_apply_removeFact_trimTolerant() {
+        let card = makeCard()
+        let update = ContextUpdate(factsToRemove: ["  LIVES IN NYC  "])
+        ContextCardUpdater.apply(update: update, topicsToMerge: [], to: card)
+        XCTAssertEqual(card.facts, ["works at Anthropic"])
+    }
+
+    func test_apply_topicsMerge_intraDeltaDuplicatesAndWhitespace() {
+        let card = makeCard()
+        ContextCardUpdater.apply(update: ContextUpdate(), topicsToMerge: ["  Hiking", "hiking", "HIKING"], to: card)
+        XCTAssertEqual(card.topics.filter { $0 == "hiking" }.count, 1)
+    }
+
+    func test_inferThreadKind_participantHintTwo_isGroup() {
+        XCTAssertEqual(ContextCardUpdater.inferThreadKind(from: [], participantHint: 2), .group)
+    }
+
+    func test_inferThreadKind_participantHintOne_isOneOnOne() {
+        XCTAssertEqual(ContextCardUpdater.inferThreadKind(from: [], participantHint: 1), .oneOnOne)
+    }
+
     func test_inferThreadKind_singleSender_isOneOnOne() {
         let messages = [
             ConversationMessage(text: "hey", sender: .them),
