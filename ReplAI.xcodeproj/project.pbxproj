@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		05E93423E3DDFF92BF01BE20 /* KeychainServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91451658AE104AEC2B60EA6C /* KeychainServiceTests.swift */; };
-		0C80C25F7F8229BD3E255799 /* ContactTopicsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B283C1BF011BF2DFFDCBCC9 /* ContactTopicsTests.swift */; };
 		19F68A2D2B138838E747E63B /* TriageResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3499A7B866269BACF8AA9C /* TriageResult.swift */; };
 		1DAE2611B1903C56F2745F59 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A58FEBDCA1A174FDEB587294 /* Foundation.framework */; };
 		227EF7360677905DAD99E1BD /* Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04545DA2A06BD9E036CD119C /* Contact.swift */; };
@@ -22,7 +21,6 @@
 		4C942CF93386D929307263AF /* ThreadContextCardDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF0409C7773CD365C61267E7 /* ThreadContextCardDTO.swift */; };
 		70033C74E97FBF1B247FB556 /* CalendarServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754B84A91B322E0869BA4244 /* CalendarServiceTests.swift */; };
 		7F8FFD4E55C39B8D6F8F770B /* WebSearchServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5678A82B205DE4EC14F841 /* WebSearchServiceTests.swift */; };
-		8137A8111C043F90B23E8363 /* ContactTopicsDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC342AE5FC1DBAE0D54DADB /* ContactTopicsDTO.swift */; };
 		819AA8C9B745A097CF1FF66F /* ContextUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15F69AF9949C575E286C524 /* ContextUpdateTests.swift */; };
 		83B010587BBAE404ACF74D6C /* GmailServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53A7BBEFF4AF1D3013855E99 /* GmailServiceTests.swift */; };
 		8F3F248203B2A55058306599 /* ClaudeServiceV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA7D919F4A1A1031ED30BA3 /* ClaudeServiceV2Tests.swift */; };
@@ -96,7 +94,6 @@
 		3FCD797607B681D909489A14 /* UserProfileTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UserProfileTests.swift; sourceTree = "<group>"; };
 		48CA139345037A009E07F795 /* ContactDTO.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContactDTO.swift; path = ReplAI/Models/ContactDTO.swift; sourceTree = "<group>"; };
 		4A5678A82B205DE4EC14F841 /* WebSearchServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WebSearchServiceTests.swift; path = ReplAITests/WebSearchServiceTests.swift; sourceTree = "<group>"; };
-		4B283C1BF011BF2DFFDCBCC9 /* ContactTopicsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContactTopicsTests.swift; path = ReplAITests/ContactTopicsTests.swift; sourceTree = "<group>"; };
 		53A7BBEFF4AF1D3013855E99 /* GmailServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GmailServiceTests.swift; path = ReplAITests/GmailServiceTests.swift; sourceTree = "<group>"; };
 		58AE305A53FC143E485DF3EA /* EphemeralStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EphemeralStore.swift; path = ReplAI/Services/EphemeralStore.swift; sourceTree = "<group>"; };
 		5AA7D919F4A1A1031ED30BA3 /* ClaudeServiceV2Tests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClaudeServiceV2Tests.swift; path = ReplAITests/ClaudeServiceV2Tests.swift; sourceTree = "<group>"; };
@@ -107,7 +104,6 @@
 		9CBD8D6032D32417E1000201 /* SharedProfileLoader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SharedProfileLoader.swift; path = ShareExtension/SharedProfileLoader.swift; sourceTree = "<group>"; };
 		A58FEBDCA1A174FDEB587294 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		AB9F61CF949E40C61F461E7C /* ClaudeService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClaudeService.swift; path = ReplAI/Services/ClaudeService.swift; sourceTree = "<group>"; };
-		ADC342AE5FC1DBAE0D54DADB /* ContactTopicsDTO.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContactTopicsDTO.swift; path = ReplAI/Models/ContactTopicsDTO.swift; sourceTree = "<group>"; };
 		B043EAA4C4B091945DEF4CAF /* ConversationMessage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConversationMessage.swift; path = ReplAI/Models/ConversationMessage.swift; sourceTree = "<group>"; };
 		B15F69AF9949C575E286C524 /* ContextUpdateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContextUpdateTests.swift; path = ReplAITests/ContextUpdateTests.swift; sourceTree = "<group>"; };
 		C1D86CA8B82FE09CD5BB9AAA /* UserProfileDTO.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UserProfileDTO.swift; path = ReplAI/Models/UserProfileDTO.swift; sourceTree = "<group>"; };
@@ -267,10 +263,8 @@
 				23BC91A08FC58434877E0DB8 /* SharedProfileLoaderTests.swift */,
 				B043EAA4C4B091945DEF4CAF /* ConversationMessage.swift */,
 				58AE305A53FC143E485DF3EA /* EphemeralStore.swift */,
-				ADC342AE5FC1DBAE0D54DADB /* ContactTopicsDTO.swift */,
 				1A0AC1C0EA07BCF4BED279F3 /* ConversationMessageTests.swift */,
 				2066E959594627AD475E7924 /* EphemeralStoreTests.swift */,
-				4B283C1BF011BF2DFFDCBCC9 /* ContactTopicsTests.swift */,
 				91451658AE104AEC2B60EA6C /* KeychainServiceTests.swift */,
 				4A5678A82B205DE4EC14F841 /* WebSearchServiceTests.swift */,
 				754B84A91B322E0869BA4244 /* CalendarServiceTests.swift */,
@@ -472,7 +466,6 @@
 				4070D38A506760AA2D723D2E /* SharedProfileLoaderTests.swift in Sources */,
 				25A5074920ABD92EF5BC1BD1 /* ConversationMessageTests.swift in Sources */,
 				97EB2BC7CAE8ED668A686A6C /* EphemeralStoreTests.swift in Sources */,
-				0C80C25F7F8229BD3E255799 /* ContactTopicsTests.swift in Sources */,
 				05E93423E3DDFF92BF01BE20 /* KeychainServiceTests.swift in Sources */,
 				7F8FFD4E55C39B8D6F8F770B /* WebSearchServiceTests.swift in Sources */,
 				70033C74E97FBF1B247FB556 /* CalendarServiceTests.swift in Sources */,
@@ -509,7 +502,6 @@
 				ED334EA4E4DA0C12DB491C1A /* ContactDTO.swift in Sources */,
 				BB214EED96872CF5E299D4F9 /* ConversationMessage.swift in Sources */,
 				F7A67F6E480F5F8067DB4933 /* EphemeralStore.swift in Sources */,
-				8137A8111C043F90B23E8363 /* ContactTopicsDTO.swift in Sources */,
 				4C942CF93386D929307263AF /* ThreadContextCardDTO.swift in Sources */,
 				B24A258434F6763E473371C3 /* ContextCardUpdater.swift in Sources */,
 			);

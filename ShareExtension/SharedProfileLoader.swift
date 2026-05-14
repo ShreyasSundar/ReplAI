@@ -37,12 +37,6 @@ struct SharedProfileLoader: Sendable {
         }
     }
 
-    nonisolated func loadTopics(for contactName: String) -> [String] {
-        guard let data = defaults?.data(forKey: "contact_topics"),
-              let all = try? JSONDecoder().decode([ContactTopicsDTO].self, from: data) else { return [] }
-        return all.first { $0.contactName.lowercased() == contactName.lowercased() }?.topics ?? []
-    }
-
     nonisolated func loadThreadCard(threadID: String, kind: ThreadKind) -> ThreadContextCardDTO? {
         guard let data = defaults?.data(forKey: "thread_context_cards"),
               let all = try? JSONDecoder().decode([ThreadContextCardDTO].self, from: data) else {

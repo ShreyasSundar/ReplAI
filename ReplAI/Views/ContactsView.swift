@@ -103,12 +103,7 @@ struct AddContactView: View {
 struct EditContactView: View {
     @Environment(\.modelContext) private var context
     @Query private var allContacts: [Contact]
-    @Query private var allTopics: [ContactTopics]
     @Bindable var contact: Contact
-
-    private var topicCount: Int {
-        allTopics.first { $0.contactName == contact.name }?.topics.count ?? 0
-    }
 
     var body: some View {
         Form {
@@ -121,12 +116,6 @@ struct EditContactView: View {
             }
             TextField("Notes", text: $contact.notes, axis: .vertical)
                 .lineLimit(2, reservesSpace: true)
-
-            Section {
-                NavigationLink("Topics (\(topicCount) learned)") {
-                    ContactTopicsView(contactName: contact.name)
-                }
-            }
         }
         .navigationTitle(contact.name)
         .onChange(of: contact.name) { _, _ in syncContacts() }

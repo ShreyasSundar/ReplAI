@@ -13,7 +13,6 @@ struct ReplAIApp: App {
                 }
                 .onChange(of: scenePhase) { _, phase in
                     guard phase == .active else { return }
-                    NotificationCenter.default.post(name: .applyPendingTopics, object: nil)
                     NotificationCenter.default.post(name: .applyPendingThreadCard, object: nil)
                 }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
@@ -27,12 +26,11 @@ struct ReplAIApp: App {
                     }
                 }
         }
-        .modelContainer(for: [UserProfile.self, Contact.self, ContactTopics.self, ThreadContextCard.self])
+        .modelContainer(for: [UserProfile.self, Contact.self, ThreadContextCard.self])
     }
 }
 
 extension Notification.Name {
-    static let applyPendingTopics = Notification.Name("replai.applyPendingTopics")
     static let applyPendingThreadCard = Notification.Name("replai.applyPendingThreadCard")
 }
 

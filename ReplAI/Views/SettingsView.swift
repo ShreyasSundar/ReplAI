@@ -10,6 +10,14 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Section("People") {
+                NavigationLink {
+                    ContactsView()
+                } label: {
+                    Label("Contacts", systemImage: "person.crop.circle")
+                }
+            }
+
             Section {
                 SecureField("sk-ant-...", text: $apiKey)
                     .autocorrectionDisabled()
