@@ -87,10 +87,8 @@ struct ContentView: View {
             LatestTriageView()
                 .tabItem { Label("Latest", systemImage: "bubble.left.and.text.bubble.right") }
 
-            NavigationStack {
-                ContactsView()
-            }
-            .tabItem { Label("Contacts", systemImage: "person.2") }
+            ThreadsListView()
+                .tabItem { Label("Threads", systemImage: "person.2.wave.2") }
 
             NavigationStack {
                 SettingsView()

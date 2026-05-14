@@ -1,6 +1,8 @@
 import SwiftUI
+import SwiftData
 
 struct LatestTriageView: View {
+    @Query(sort: \ThreadContextCard.lastTriaged, order: .reverse) private var cards: [ThreadContextCard]
     @State private var entry: EphemeralTriageResult?
     @State private var copiedDraftID: UUID?
 
@@ -29,6 +31,29 @@ struct LatestTriageView: View {
     private func resultView(_ entry: EphemeralTriageResult) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                if let mostRecent = cards.first,
+                   abs(mostRecent.lastTriaged.timeIntervalSince(entry.timestamp)) < 60 {
+                    NavigationLink {
+                        ThreadDetailView(card: mostRecent)
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "brain")
+                            Text("Context: \(mostRecent.displayTitle)")
+                                .font(.caption.weight(.semibold))
+                            Text("(\(mostRecent.facts.count) facts, \(mostRecent.openLoops.count) open loops)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary)
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.secondarySystemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                }
                 summaryCard(entry.result)
                 draftsSection(entry.result.drafts)
                 timestampFooter(entry.timestamp)
