@@ -188,8 +188,12 @@ struct ShareTriageView: View {
         let loader = SharedProfileLoader()
 
         let cleanMessages: [ConversationMessage]
+        let header: String?
         do {
-            let rawMessages = try await ocr.extractMessages(from: image)
+            async let messagesAsync = ocr.extractMessages(from: image)
+            async let headerAsync = ocr.extractThreadHeader(from: image)
+            let rawMessages = try await messagesAsync
+            header = try await headerAsync
             cleanMessages = rawMessages.map {
                 ConversationMessage(
                     text: $0.text.unicodeScalars.filter { $0.isASCII }.map { Character($0) }.reduce("") { $0 + String($1) },
@@ -213,9 +217,13 @@ struct ShareTriageView: View {
         }
 
         let profile = loader.loadProfile()
-        let joinedText = cleanMessages.map(\.text).joined(separator: "\n")
-        let contact = loader.detectContact(from: joinedText)
-        let existingTopics = contact.map { loader.loadTopics(for: $0.name) } ?? []
+        let joined = cleanMessages.map(\.text).joined(separator: "\n")
+        let contact = loader.detectContact(from: joined)
+
+        let threadID = header ?? contact?.name ?? "Unknown"
+        let participants = contact.map { [$0.name] } ?? (header.map { [$0] } ?? [])
+        let kind: ThreadKind = ContextCardUpdater.inferThreadKind(from: cleanMessages, participantHint: participants.count)
+        let card = loader.loadThreadCard(threadID: threadID, kind: kind)
 
         await claude.setProgressCallback { [self] status in
             Task { @MainActor in progressStatus = status }
@@ -226,18 +234,28 @@ struct ShareTriageView: View {
                 messages: cleanMessages,
                 profile: profile,
                 contact: contact,
-                existingTopics: existingTopics
+                existingTopics: card?.topics ?? [],
+                card: card
             )
             EphemeralStore().save(triageResult)
+
+            let pending = PendingThreadCardUpdate(
+                threadID: threadID,
+                threadKind: kind,
+                displayTitle: header ?? threadID,
+                participants: participants,
+                topicsToMerge: triageResult.topics,
+                contextUpdate: triageResult.contextUpdate
+            )
+            if let pendingData = try? JSONEncoder().encode(pending) {
+                UserDefaults(suiteName: "group.com.PersonalAI.ReplAI")?
+                    .set(pendingData, forKey: "pending_thread_card_update")
+            }
+
             if let topDraft = triageResult.drafts.first?.text, !topDraft.isEmpty {
                 let defaults = UserDefaults(suiteName: "group.com.PersonalAI.ReplAI")
                 defaults?.set(topDraft, forKey: "pending_draft_copy")
                 defaults?.synchronize()
-            }
-            if let contactName = contact?.name, !triageResult.topics.isEmpty {
-                let update = ContactTopicsDTO(contactName: contactName, topics: triageResult.topics)
-                UserDefaults(suiteName: "group.com.PersonalAI.ReplAI")?
-                    .set(try? JSONEncoder().encode(update), forKey: "pending_topics_update")
             }
             await MainActor.run {
                 result = triageResult
