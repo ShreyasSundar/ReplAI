@@ -31,7 +31,6 @@ struct ContentView: View {
         let defaults = UserDefaults(suiteName: "group.com.PersonalAI.ReplAI")
         guard let data = defaults?.data(forKey: "pending_thread_card_update"),
               let update = try? JSONDecoder().decode(PendingThreadCardUpdate.self, from: data) else { return }
-        defaults?.removeObject(forKey: "pending_thread_card_update")
 
         let tid = update.threadID
         let kindRaw = update.threadKind.rawValue
@@ -41,6 +40,9 @@ struct ContentView: View {
         let card: ThreadContextCard
         if let existing = try? context.fetch(descriptor).first {
             card = existing
+            // Refresh displayTitle/participants on every apply so renames propagate.
+            card.displayTitle = update.displayTitle
+            card.participants = update.participants
         } else {
             card = ThreadContextCard(
                 threadID: update.threadID,
@@ -57,9 +59,16 @@ struct ContentView: View {
             to: card
         )
 
-        try? context.save()
-        let all = (try? context.fetch(FetchDescriptor<ThreadContextCard>())) ?? []
-        ProfileService().mirrorThreadCardsToAppGroup(all)
+        do {
+            try context.save()
+            // Only consume the pending key after the apply has been durably persisted —
+            // a crash mid-apply with the key already removed would lose the delta.
+            defaults?.removeObject(forKey: "pending_thread_card_update")
+            let all = (try? context.fetch(FetchDescriptor<ThreadContextCard>())) ?? []
+            ProfileService().mirrorThreadCardsToAppGroup(all)
+        } catch {
+            // Leave the pending key in place so the next scenePhase active retries.
+        }
     }
 
     private var mainTabView: some View {

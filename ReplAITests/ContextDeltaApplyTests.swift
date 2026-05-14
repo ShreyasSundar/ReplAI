@@ -166,4 +166,38 @@ final class ContextDeltaApplyTests: XCTestCase {
         let candidate = ContextCardUpdater.HeaderCandidate(text: "Centered middle", midX: 0.5, midY: 0.5)
         XCTAssertNil(ContextCardUpdater.selectHeader(from: [candidate]))
     }
+
+    func test_selectHeader_statusBarAndTitleTogether_picksTitle() {
+        // Realistic iMessage layout: status bar "9:41" is HIGHER midY but off-center;
+        // title "Alice" is slightly lower but centered. Must return Alice, not nil.
+        let statusBar = ContextCardUpdater.HeaderCandidate(text: "9:41", midX: 0.1, midY: 0.97)
+        let title = ContextCardUpdater.HeaderCandidate(text: "Alice", midX: 0.5, midY: 0.92)
+        XCTAssertEqual(ContextCardUpdater.selectHeader(from: [statusBar, title]), "Alice")
+    }
+
+    func test_detectThread_commaJoinedHeader_isGroupWithParticipants() {
+        let result = ContextCardUpdater.detectThread(fromHeader: "Alice, Bob, Carol", contactName: nil)
+        XCTAssertEqual(result.kind, .group)
+        XCTAssertEqual(result.participants, ["Alice", "Bob", "Carol"])
+    }
+
+    func test_detectThread_singleHeaderWithContact_isOneOnOne() {
+        let result = ContextCardUpdater.detectThread(fromHeader: "Alice", contactName: "Alice")
+        XCTAssertEqual(result.kind, .oneOnOne)
+        XCTAssertEqual(result.participants, ["Alice"])
+    }
+
+    func test_detectThread_namedGroupNoComma_isOneOnOne() {
+        // Without a comma we can't distinguish a named group like "Friday Crew" from a 1:1;
+        // default to .oneOnOne. The card UI shows the title regardless.
+        let result = ContextCardUpdater.detectThread(fromHeader: "Friday Crew", contactName: nil)
+        XCTAssertEqual(result.kind, .oneOnOne)
+        XCTAssertEqual(result.participants, ["Friday Crew"])
+    }
+
+    func test_detectThread_emptyEverything_returnsEmptyOneOnOne() {
+        let result = ContextCardUpdater.detectThread(fromHeader: nil, contactName: nil)
+        XCTAssertEqual(result.kind, .oneOnOne)
+        XCTAssertEqual(result.participants, [])
+    }
 }

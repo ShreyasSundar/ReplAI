@@ -70,13 +70,29 @@ enum ContextCardUpdater {
         return .oneOnOne
     }
 
-    // midY uses strict `>` (top ~15%) while midX uses inclusive bounds — asymmetric on purpose;
-    // OCR floats rarely land exactly on .85 so the practical difference is nil.
+    // Filter by midX (centered) AND midY (top band), then pick the highest in the filtered set.
+    // Order matters: real screenshots have status-bar text ("9:41") at higher midY but off-center —
+    // filtering by midX first prevents it from outranking the centered title underneath.
     static func selectHeader(from candidates: [HeaderCandidate]) -> String? {
-        let topBand = candidates.filter { $0.midY > 0.85 }
-        guard let top = topBand.max(by: { $0.midY < $1.midY }) else { return nil }
-        guard top.midX >= 0.3 && top.midX <= 0.7 else { return nil }
+        let qualified = candidates.filter { $0.midY > 0.85 && $0.midX >= 0.3 && $0.midX <= 0.7 }
+        guard let top = qualified.max(by: { $0.midY < $1.midY }) else { return nil }
         let trimmed = top.text.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
+    }
+
+    /// Parse a thread header string into (kind, participants).
+    /// A comma-containing header is a group (iMessage shows comma-joined names for unnamed groups);
+    /// otherwise it's a 1:1 thread with the contact name as the sole participant.
+    static func detectThread(fromHeader header: String?, contactName: String?) -> (kind: ThreadKind, participants: [String]) {
+        if let header, header.contains(",") {
+            let parts = header.split(separator: ",")
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }
+            return (.group, parts)
+        }
+        if let name = contactName ?? header, !name.isEmpty {
+            return (.oneOnOne, [name])
+        }
+        return (.oneOnOne, [])
     }
 }

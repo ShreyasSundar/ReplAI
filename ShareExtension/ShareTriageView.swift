@@ -221,8 +221,9 @@ struct ShareTriageView: View {
         let contact = loader.detectContact(from: joined)
 
         let threadID = header ?? contact?.name ?? "Unknown"
-        let participants = contact.map { [$0.name] } ?? (header.map { [$0] } ?? [])
-        let kind: ThreadKind = ContextCardUpdater.inferThreadKind(from: cleanMessages, participantHint: participants.count)
+        let detected = ContextCardUpdater.detectThread(fromHeader: header, contactName: contact?.name)
+        let kind = detected.kind
+        let participants = detected.participants
         let card = loader.loadThreadCard(threadID: threadID, kind: kind)
 
         await claude.setProgressCallback { [self] status in

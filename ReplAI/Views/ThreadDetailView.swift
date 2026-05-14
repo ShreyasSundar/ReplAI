@@ -26,6 +26,13 @@ struct ThreadDetailView: View {
         } message: {
             Text("ReplAI will lose all stored context for this thread.")
         }
+        .onDisappear { persistAndMirror() }
+    }
+
+    private func persistAndMirror() {
+        try? context.save()
+        let all = (try? context.fetch(FetchDescriptor<ThreadContextCard>())) ?? []
+        ProfileService().mirrorThreadCardsToAppGroup(all)
     }
 
     private var factsSection: some View {
@@ -123,6 +130,8 @@ struct ThreadDetailView: View {
     private func deleteCard() {
         context.delete(card)
         try? context.save()
+        let all = (try? context.fetch(FetchDescriptor<ThreadContextCard>())) ?? []
+        ProfileService().mirrorThreadCardsToAppGroup(all)
         dismiss()
     }
 }
